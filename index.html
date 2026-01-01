@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virtual Beer Clicker</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+  }
+  h1 { color: #333; }
+  #beer-button {
+    font-size: 20px;
+    padding: 15px 30px;
+    margin-top: 20px;
+    cursor: pointer;
+    background: #f2c94c;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px #c9a533;
+    transition: 0.2s;
+  }
+  #beer-button:hover { background: #f7d675; }
+  #beer-button:active { box-shadow: 0 2px #c9a533; transform: translateY(2px); }
+  #counter { font-size: 22px; margin-top: 20px; }
+  #message { margin-top: 20px; font-size: 18px; color: #1e90ff; }
+  #virtual-bottles { margin-top: 30px; display: flex; flex-wrap: wrap; justify-content: center; }
+  .bottle {
+    font-size: 40px;
+    margin: 5px;
+    animation: pop 0.3s;
+  }
+  @keyframes pop {
+    0% { transform: scale(0.5); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+  footer { margin-top: 40px; color: #888; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<h1>Virtual Beer Clicker 🍺</h1>
+<p>Click the beer button instead of reaching for a real one. Stay safe, stay positive!</p>
+
+<button id="beer-button">Take a Virtual Beer 🍺</button>
+
+<div id="counter">Beers Clicked: 0</div>
+<div id="message">Cheers! 🎉</div>
+<div id="virtual-bottles"></div>
+
+<footer>Created for fun and safe habit replacement 💛</footer>
+
+<script>
+// Counter
+let beerCount = 0;
+
+// Positive messages to show randomly
+const messages = [
+  "Cheers to staying strong! 💛",
+  "One step closer to a better you!",
+  "Keep clicking, keep smiling!",
+  "Positive vibes only 🍀",
+  "You got this! 🌟",
+  "Celebrating you today! 🎉",
+  "Mental health matters ❤️",
+  "Keep having fun safely!"
+];
+
+// Button click logic
+document.getElementById("beer-button").addEventListener("click", () => {
+  beerCount++;
+  document.getElementById("counter").textContent = `Beers Clicked: ${beerCount}`;
+  
+  // Random message
+  const msg = messages[Math.floor(Math.random() * messages.length)];
+  document.getElementById("message").textContent = msg;
+
+  // Add a virtual beer emoji
+  const bottle = document.createElement("div");
+  bottle.className = "bottle";
+  bottle.textContent = "🍺";
+  document.getElementById("virtual-bottles").appendChild(bottle);
+
+  // Keep max 50 emojis to prevent overload
+  const bottlesDiv = document.getElementById("virtual-bottles");
+  if (bottlesDiv.children.length > 50) {
+    bottlesDiv.removeChild(bottlesDiv.children[0]);
+  }
+});
+</script>
+
+</body>
+</html>
